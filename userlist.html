@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7fa;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 900px;
+      background: white;
+    }
+    thead {
+      background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    th, td {
+      padding: 14px 20px;
+      text-align: left;
+    }
+    tbody tr {
+      border-bottom: 1px solid #e0e0e0;
+      transition: background-color 0.3s ease;
+      cursor: default;
+    }
+    tbody tr:hover {
+      background-color: #f1f6fd;
+    }
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+  </style>
+
+</head>
+<body>
+    <table border="12">
+       
+    {% for user in userlist %}
+            <tr>
+             <td><a href="user_detail?id={{user[0]}}">{{user[0]}}</a></td> 
+             <td>{{user[1]}}</td>
+             <td>{{user[2]}}</td>
+             <td>{{user[3]}}</td>
+            </tr>
+    {% endfor %}
+    </table>
+</body>
+</html>
